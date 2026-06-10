@@ -1,68 +1,78 @@
 # CLAUDE.md — AI Quality Engineer Learning Hub
 
-## Mục đích dự án
-
-Repository này là **học tập cá nhân** của một DQE tại nhà máy Tripod, đang xây dựng lộ trình trở thành **AI Quality Engineer**. Toàn bộ nội dung được thiết kế để đồng bộ với Obsidian vault.
-
 ## Bối cảnh người dùng
 
-- **Vai trò hiện tại**: DQE (Design/Data Quality Engineer) — Tripod Factory
-- **Mục tiêu**: AI Quality Engineer
-- **Nền tảng**: Quality Engineering, kiểm soát chất lượng sản xuất
-- **Ngôn ngữ**: Tiếng Việt + English kỹ thuật
+| Attribute | Detail |
+|-----------|--------|
+| Vai trò hiện tại | DQE — Tripod Factory (optical/precision manufacturing) |
+| Mục tiêu | AI Quality Engineer |
+| Python level | Trung bình — biết pandas/numpy cơ bản, đã viết script nhỏ |
+| Thời gian học | 3–5 giờ/tuần (~45 phút/ngày, 5 ngày) |
+| Obsidian | Dùng thường xuyên, có Dataview + Templater |
+| Ngôn ngữ | Tiếng Việt + English kỹ thuật |
+
+## Mục tiêu AI QE cụ thể (theo thứ tự ưu tiên xây dựng kỹ năng)
+
+1. **SPC / Process automation** — tự động hóa control charts, phát hiện out-of-control sớm
+2. **Predictive quality** — dùng ML dự đoán chất lượng từ thông số sản xuất
+3. **Defect detection tự động** — Computer Vision kiểm tra lỗi sản phẩm
+4. **AI-assisted FMEA / 8D** — AI hỗ trợ phân tích rủi ro, root cause analysis
+
+## Lộ trình học tập (thực tế với 3–5 giờ/tuần)
+
+| Phase | Nội dung | Thời gian | Deliverable |
+|-------|----------|-----------|-------------|
+| 1 | Python nâng cao + Statistics cho QE | 6 tuần | SPC calculator bằng Python |
+| 2 | ML fundamentals (supervised + unsupervised) | 8 tuần | Predictive quality model đơn giản |
+| 3 | AI for SPC + Predictive quality | 8 tuần | Dashboard SPC tự động |
+| 4 | Computer Vision cho defect detection | 8 tuần | Prototype defect classifier |
+| 5 | AI-assisted FMEA/8D + MLOps cơ bản | 8 tuần | End-to-end pipeline |
+| 6 | Portfolio projects | ongoing | 2–3 dự án hoàn chỉnh |
+
+> Phase 1 ngắn vì đã có nền Python trung bình. Tập trung vào scipy.stats, pandas cho time-series SPC.
 
 ## Cấu trúc thư mục
 
 ```
 github-slideshow/
-├── CLAUDE.md           # File này — context cho Claude Code
-├── memory.md           # Trạng thái học tập hiện tại, key learnings
-├── style.md            # Quy tắc viết, template Obsidian
-├── _posts/             # Nội dung slideshow / bài học trình chiếu
-├── notes/              # Ghi chú học tập (tạo khi cần)
-│   ├── concepts/       # Khái niệm core (AI, ML, QE)
-│   ├── daily/          # Daily learning log
-│   └── research/       # Nghiên cứu chuyên sâu
-└── plans/              # Kế hoạch học tập, roadmap
+├── CLAUDE.md               # Context này
+├── memory.md               # Trạng thái học tập hiện tại
+├── style.md                # Quy tắc viết, templates
+├── notes/
+│   ├── concepts/           # Khái niệm core (AI, ML, QE, stats)
+│   ├── daily/              # Daily learning log
+│   └── research/           # Nghiên cứu chuyên sâu
+└── plans/                  # Kế hoạch học tập, roadmap chi tiết
 ```
 
 ## Hướng dẫn cho Claude
 
-### Khi hỗ trợ học tập
-- Giải thích khái niệm kỹ thuật bằng **ví dụ từ môi trường sản xuất/nhà máy** khi có thể
-- Ưu tiên liên kết AI/ML với **Quality Engineering workflows** (FMEA, SPC, 8D, PPAP)
-- Format output tương thích **Obsidian markdown**: dùng `[[wikilinks]]`, `#tags`, `> callouts`
-- Không tạo comment thừa trong code; giữ note súc tích
+### Khi giải thích khái niệm
+- Ưu tiên ví dụ từ **optical lens / precision manufacturing** (Tripod context)
+- Liên kết ML/AI với quy trình QE đã biết: SPC → anomaly detection, FMEA → risk scoring, 8D → root cause ML
+- Không giải thích Python syntax cơ bản (đã biết); tập trung vào patterns và libraries
+
+### Khi tạo code
+- Dùng pandas, numpy, matplotlib/seaborn, scikit-learn
+- Ưu tiên data từ manufacturing: sensor readings, measurement data, inspection results
+- Code phải chạy được standalone, có sample data nếu cần
 
 ### Khi tạo/chỉnh sửa note
-- Luôn thêm YAML frontmatter theo chuẩn trong `style.md`
-- Dùng cấu trúc Zettelkasten: atomic notes, liên kết rõ ràng
-- Tags theo taxonomy trong `style.md`
+- YAML frontmatter theo `style.md`
+- Compatible với Dataview queries (dùng đúng field names)
+- Templater-safe: không dùng syntax conflict với `<% %>`
 
 ### Khi quiz/grill
-- Bắt đầu từ mức **Bloom's Taxonomy: Remember → Understand**
-- Tăng dần lên **Apply → Analyze** khi người dùng trả lời đúng
-- Đưa feedback kèm ví dụ thực tế từ manufacturing/quality context
+- Bloom's Taxonomy: bắt đầu Understand/Apply (đã qua Remember vì có nền)
+- Khi đúng → tăng lên Analyze/Evaluate
+- Feedback kèm ví dụ từ Tripod manufacturing context
 
-### Commit conventions
+## Commit conventions
+
 ```
 feat(notes): add concept note on [topic]
-update(plan): revise week-N learning goals
-fix(memory): correct status of [module]
-study(daily): log YYYY-MM-DD session
+feat(code): add [script/notebook] for [purpose]
+update(plan): revise phase-N week-N goals
+update(memory): log YYYY-MM-DD session
+fix(notes): correct [topic] explanation
 ```
-
-## Lộ trình học tập tổng quan
-
-| Phase | Nội dung | Thời gian |
-|-------|----------|-----------|
-| 1 | Python cơ bản + Data fundamentals | 2 tháng |
-| 2 | ML/AI fundamentals (supervised, unsupervised) | 2 tháng |
-| 3 | AI for Quality: defect detection, SPC automation | 2 tháng |
-| 4 | MLOps, model deployment, monitoring | 2 tháng |
-| 5 | AI QE portfolio projects | ongoing |
-
-## Liên kết Obsidian
-
-Vault đồng bộ qua GitHub. Mỗi file `.md` trong repo = 1 note trong Obsidian.
-Dùng `[[filename]]` để tạo internal links (Obsidian tự resolve).

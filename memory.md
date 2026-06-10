@@ -2,75 +2,77 @@
 type: memory
 updated: 2026-06-10
 status: active
-tags: [#meta, #learning-status, #roadmap]
+tags: [meta, learning-status, roadmap]
 ---
 
-# Memory — Trạng thái học tập AI Quality Engineer
+# Memory — AI Quality Engineer Learning Journey
 
-> [!INFO] Mục đích file này
-> Đây là "bộ nhớ làm việc" — cập nhật sau mỗi session học tập. Claude Code đọc file này để hiểu bạn đang ở đâu trên lộ trình.
-
-## Trạng thái hiện tại
+## Snapshot hiện tại
 
 ```
-Phase:    1 — Python + Data Fundamentals
-Tuần:     1
-Ngày bắt đầu: 2026-06-10
-Tiến độ:  ░░░░░░░░░░ 0%
+Phase:         1 — Python nâng cao + Statistics cho QE
+Tuần:          1 / 6
+Bắt đầu:       2026-06-10
+Thời gian/tuần: 3–5 giờ (~45 phút/ngày)
+Tiến độ:        ░░░░░░░░░░ 0%
 ```
 
-## Đang học / In Progress
+## Nền tảng đã có (không cần học lại)
 
-- [ ] Setup môi trường học tập (repo, Obsidian, tools)
-- [ ] Python cơ bản: syntax, data types, control flow
-- [ ] Định nghĩa AI Quality Engineer là gì
+- Python: syntax, loops, functions, OOP cơ bản
+- pandas/numpy: biết cách dùng, chưa thành thạo
+- Quality Engineering: SPC, FMEA, 8D, PPAP (từ Tripod)
+- Obsidian: vault đang hoạt động, dùng Dataview + Templater
 
-## Đã hoàn thành / Completed
+## Đang làm / In Progress
 
-*(Chưa có — mới bắt đầu)*
+- [x] Setup learning repository (2026-06-10)
+- [ ] Phase 1, Week 1: scipy.stats cho quality data
+- [ ] Tạo SPC calculator đầu tiên bằng Python
 
-## Key Learnings (cập nhật liên tục)
+## Hoàn thành / Completed
 
-### Concepts đã nắm
+| Ngày | Item | Ghi chú |
+|------|------|---------|
+| 2026-06-10 | Setup repo + CLAUDE.md / memory.md / style.md | Khởi động hệ thống |
 
-*(Trống — sẽ điền sau mỗi session)*
+## Key Learnings (cập nhật sau mỗi session)
 
-### Connections khám phá ra
+### Concepts đã nắm vững
 
-*(Ví dụ: "SPC control charts → anomaly detection algorithms")*
+*(Điền vào đây — format: `concept-name` → 1 câu tóm tắt)*
 
-## Câu hỏi đang mở / Open Questions
+### Connections thú vị
 
-- AI Quality Engineer khác gì DQE truyền thống?
-- Tool nào đang được dùng trong AI QE ở môi trường manufacturing?
-- Cần bao nhiêu Python để bắt đầu dùng scikit-learn?
+*(Ví dụ: "Western Electric Rules trong SPC → tương tự threshold-based anomaly detection")*
 
-## Điểm yếu cần cải thiện
+## Câu hỏi đang mở
 
-*(Ghi lại sau quiz/grill sessions)*
+- Tripod dùng loại dữ liệu gì có thể khai thác để làm predictive quality? (dimensional, optical, assembly?)
+- Real-time SPC automation cần giao tiếp với MES/ERP ra sao?
+- Bao nhiêu training data mới đủ cho defect detection model ở optical lens?
 
-| Chủ đề | Lần quiz gần nhất | Kết quả | Cần ôn lại |
-|--------|-------------------|---------|------------|
-| —      | —                 | —       | —          |
+## Quiz / Grill Results
+
+| Ngày | Chủ đề | Bloom Level | Điểm mạnh | Cần ôn |
+|------|--------|-------------|-----------|--------|
+| —    | —      | —           | —         | —      |
 
 ## Resources đang dùng
 
-| Loại | Tên | Link/Nguồn | Trạng thái |
-|------|-----|------------|------------|
-| Book | — | — | — |
-| Course | — | — | — |
-| Paper | — | — | — |
+| Loại | Tên | Nguồn | Phase | Status |
+|------|-----|-------|-------|--------|
+| — | — | — | — | — |
 
 ## Session Log
 
 ### 2026-06-10
-- Setup repository, tạo CLAUDE.md / memory.md / style.md
-- Xác định lộ trình 5 phase
+- Khởi tạo learning hub: CLAUDE.md, memory.md, style.md
+- Xác định 4 mục tiêu AI QE cụ thể
+- Lộ trình 6 phase phù hợp 3–5 giờ/tuần
 
 ---
 
-> [!TIP] Cách cập nhật
-> Sau mỗi buổi học, mở file này và điền vào:
-> 1. Tick hoàn thành task đang làm
-> 2. Thêm vào "Key Learnings"
-> 3. Thêm dòng mới vào "Session Log"
+> [!TIP] Cách update file này
+> Sau mỗi buổi học: (1) tick completed tasks, (2) thêm key learnings, (3) thêm dòng session log
+> Dataview sẽ tự render bảng "Quiz Results" và "Completed" nếu vault được sync
